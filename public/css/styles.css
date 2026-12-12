@@ -97,7 +97,17 @@ h3 { font-size: clamp(33px,3vw,48px); letter-spacing: -.046em; line-height: 1.08
 .links { font-size: 1rem; gap: 6px 24px; flex-wrap: wrap; }
 .links .out, .footlinks .out { color: var(--accent); }
 .about .wrap { display: grid; grid-template-columns: 42% 55%; justify-content: space-between; align-items: center; }
-.about img { width: clamp(90px,10vw,170px); height: auto; border-radius: 50%; margin-bottom: 1.3em; }
+.about img {
+  width: clamp(90px,10vw,170px);
+  height: auto;
+  aspect-ratio: 1;
+  padding-top: 6px;
+  object-fit: cover;
+  object-position: top;
+  background: var(--orange);
+  border-radius: 50%;
+  margin-bottom: 1.3em;
+}
 .bio p { font-size: clamp(19px,1.64vw,25px); line-height: 1.48; letter-spacing: -.012em; margin-bottom: 1.1em; max-width: 53ch; }
 footer { padding-bottom: 36px; }
 .email { margin-block: 26px 80px; font-size: min(5.4vw,74px); letter-spacing: -.045em; color: var(--accent); }
