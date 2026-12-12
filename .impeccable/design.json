@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T00:31:37Z",
+  "title": "Design System: cort.dev",
+  "extensions": {
+    "colorMeta": {
+      "red": {
+        "role": "primary",
+        "displayName": "Vermilion",
+        "tonalRamp": ["oklch(15% 0.0490 34.4)", "oklch(26% 0.0980 34.4)", "oklch(38% 0.1448 34.4)", "oklch(49% 0.1849 34.4)", "oklch(61% 0.2228 34.4)", "oklch(72% 0.1671 34.4)", "oklch(84% 0.0958 34.4)", "oklch(95% 0.0290 34.4)"]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Brick red",
+        "tonalRamp": ["oklch(15% 0.0393 33.5)", "oklch(26% 0.0786 33.5)", "oklch(38% 0.1162 33.5)", "oklch(49% 0.1483 33.5)", "oklch(61% 0.1787 33.5)", "oklch(72% 0.1340 33.5)", "oklch(84% 0.0769 33.5)", "oklch(95% 0.0232 33.5)"]
+      },
+      "accent-dark": {
+        "role": "primary",
+        "displayName": "Coral",
+        "tonalRamp": ["oklch(15% 0.0398 37.6)", "oklch(26% 0.0795 37.6)", "oklch(38% 0.1175 37.6)", "oklch(49% 0.1501 37.6)", "oklch(61% 0.1808 37.6)", "oklch(72% 0.1356 37.6)", "oklch(84% 0.0777 37.6)", "oklch(95% 0.0235 37.6)"]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Cream paper",
+        "tonalRamp": ["oklch(15% 0.0048 92.5)", "oklch(26% 0.0096 92.5)", "oklch(38% 0.0142 92.5)", "oklch(49% 0.0181 92.5)", "oklch(61% 0.0218 92.5)", "oklch(72% 0.0164 92.5)", "oklch(84% 0.0094 92.5)", "oklch(95% 0.0028 92.5)"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Black ink",
+        "tonalRamp": ["oklch(15% 0.0021 97.8)", "oklch(26% 0.0043 97.8)", "oklch(38% 0.0063 97.8)", "oklch(49% 0.0081 97.8)", "oklch(61% 0.0097 97.8)", "oklch(72% 0.0073 97.8)", "oklch(84% 0.0042 97.8)", "oklch(95% 0.0013 97.8)"]
+      },
+      "paper-dark": {
+        "role": "neutral",
+        "displayName": "Charcoal",
+        "tonalRamp": ["oklch(15% 0.0011 67.6)", "oklch(26% 0.0022 67.6)", "oklch(38% 0.0032 67.6)", "oklch(49% 0.0041 67.6)", "oklch(61% 0.0050 67.6)", "oklch(72% 0.0037 67.6)", "oklch(84% 0.0021 67.6)", "oklch(95% 0.0006 67.6)"]
+      },
+      "band-dark": {
+        "role": "neutral",
+        "displayName": "Black band",
+        "tonalRamp": ["oklch(15% 0.0012 107.1)", "oklch(26% 0.0023 107.1)", "oklch(38% 0.0034 107.1)", "oklch(49% 0.0044 107.1)", "oklch(61% 0.0053 107.1)", "oklch(72% 0.0040 107.1)", "oklch(84% 0.0023 107.1)", "oklch(95% 0.0007 107.1)"]
+      },
+      "button-ink": {
+        "role": "neutral",
+        "displayName": "Button ink",
+        "tonalRamp": ["oklch(15% 0.0019 84.6)", "oklch(26% 0.0037 84.6)", "oklch(38% 0.0055 84.6)", "oklch(49% 0.0071 84.6)", "oklch(61% 0.0085 84.6)", "oklch(72% 0.0064 84.6)", "oklch(84% 0.0037 84.6)", "oklch(95% 0.0011 84.6)"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Two-line name"
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings"
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project names"
+      },
+      "lineup": {
+        "displayName": "Lineup",
+        "purpose": "Project navigation"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text"
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Links and actions"
+      }
+    },
+    "motion": [
+      {
+        "name": "scroll",
+        "value": "smooth",
+        "purpose": "Anchor navigation when motion is allowed."
+      },
+      {
+        "name": "ink",
+        "value": "1.6s ease-out",
+        "purpose": "Accent the target project title when motion is allowed."
+      },
+      {
+        "name": "burst",
+        "value": "transform .35s ease-out",
+        "purpose": "Rotate the masthead starburst 45 degrees on hover when motion is allowed."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "max-small",
+        "value": "375px"
+      },
+      {
+        "name": "max-phone",
+        "value": "620px"
+      },
+      {
+        "name": "max-compact",
+        "value": "760px"
+      },
+      {
+        "name": "max-tablet",
+        "value": "960px"
+      },
+      {
+        "name": "min-wide",
+        "value": "1524px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "View work",
+      "kind": "button",
+      "refersTo": "view-work",
+      "description": "Primary link to the projects.",
+      "html": "<a class=\"ds-work\" href=\"#portfolio\">View work<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3v18m-8-8 8 8 8-8\"/></svg></a>",
+      "css": "a{display:inline-flex;align-items:center;gap:.5em;font:800 1rem/1.55 Public,sans-serif;color:var(--ink,#181712);text-decoration:none}svg{width:1.14em;height:1.14em;fill:none;stroke:currentColor;stroke-width:2.4;flex-shrink:0}:focus-visible{outline:3px solid currentColor;outline-offset:5px}.ds-work{box-sizing:border-box;min-height:44px;background:var(--red,#ff4b1d);color:#15130f;gap:30px;padding:15px 24px}@media(max-width:760px){.ds-work{color:var(--paper,#f4efdf);background:var(--ink,#181712);padding:12px;gap:8px}}@media(max-width:375px){.ds-work{font-size:.9rem}}a:hover{background:var(--accent,#b42a08);color:var(--paper,#f4efdf)}a:focus-visible{outline-color:var(--accent,#b42a08)}"
+    },
+    {
+      "name": "Get in touch",
+      "kind": "button",
+      "refersTo": "contact",
+      "description": "Contact link in the masthead.",
+      "html": "<a class=\"ds-contact\" href=\"#contact\">Get in touch<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 19 19 5M5 5h14v14\"/></svg></a>",
+      "css": "a{display:inline-flex;align-items:center;gap:.5em;font:800 1rem/1.55 Public,sans-serif;color:var(--ink,#181712);text-decoration:none}svg{width:1.14em;height:1.14em;fill:none;stroke:currentColor;stroke-width:2.4;flex-shrink:0}:focus-visible{outline:3px solid currentColor;outline-offset:5px}.ds-contact{box-sizing:border-box;background:var(--ink,#181712);color:var(--paper,#f4efdf);gap:16px;padding:12px 20px}@media(max-width:760px){.ds-contact{gap:8px;padding:10px 13px;font-size:.9rem}}@media(max-width:620px){.ds-contact{min-height:44px;padding:8px 11px;font-size:.84rem}}a:hover{background:var(--accent,#b42a08);color:var(--paper,#f4efdf)}a:focus-visible{outline-color:var(--accent,#b42a08)}"
+    },
+    {
+      "name": "Theme switch",
+      "kind": "button",
+      "refersTo": "theme",
+      "description": "The moon selects dark mode. The sun selects light mode.",
+      "html": "<button class=\"ds-theme\" type=\"button\" aria-label=\"Use dark theme\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M21 14A9.3 9.3 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z\"/></svg></button><button class=\"ds-theme\" type=\"button\" aria-label=\"Use light theme\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4.3\"/><path d=\"M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3m11.4 11.4L20 20M4 20l2.3-2.3M17.7 6.3 20 4\"/></svg></button>",
+      "css": "svg{width:1.14em;height:1.14em;fill:none;stroke:currentColor;stroke-width:2.4;flex-shrink:0}:focus-visible{outline:3px solid currentColor;outline-offset:5px}.ds-theme{display:inline-grid;place-items:center;width:44px;height:44px;font-size:1.2rem;cursor:pointer;color:var(--ink,#181712);border:0;background:none}.ds-theme:hover{color:var(--accent,#b42a08)}@media(max-width:620px){.ds-theme{width:38px;padding:0}}"
+    },
+    {
+      "name": "Main navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Masthead links move to their own row on phones.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main\"><a href=\"#portfolio\">Work</a><a href=\"#about\">About</a><a href=\"Resume.pdf\">Résumé<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 19 19 5M5 5h14v14\"/></svg></a></nav>",
+      "css": "a{display:inline-flex;align-items:center;gap:.5em;font:800 1rem/1.55 Public,sans-serif;color:var(--ink,#181712);text-decoration:none}svg{width:1.14em;height:1.14em;fill:none;stroke:currentColor;stroke-width:2.4;flex-shrink:0}:focus-visible{outline:3px solid currentColor;outline-offset:5px}.ds-nav{display:flex;align-items:center;gap:clamp(20px,3vw,56px)}a{min-height:44px}a:hover{text-decoration:underline;text-underline-offset:.2em}@media(max-width:760px){.ds-nav{gap:16px}a{font-size:.9rem}}@media(max-width:620px){.ds-nav{width:100%;justify-content:space-between}}"
+    },
+    {
+      "name": "Project lineup",
+      "kind": "nav",
+      "refersTo": "lineup",
+      "description": "Direct links to the three project stories.",
+      "html": "<nav class=\"ds-lineup\" aria-label=\"Project lineup\"><div class=\"ds-links\"><svg class=\"ds-burst\" viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path stroke=\"currentColor\" stroke-width=\"7\" d=\"M0 20h40M20 0v40M6 6l28 28M6 34 34 6\"/></svg><a href=\"#narrio\">Narrio<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3v18m-8-8 8 8 8-8\"/></svg></a><svg class=\"ds-burst\" viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path stroke=\"currentColor\" stroke-width=\"7\" d=\"M0 20h40M20 0v40M6 6l28 28M6 34 34 6\"/></svg><a href=\"#vybatron\">Vybatron<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3v18m-8-8 8 8 8-8\"/></svg></a><svg class=\"ds-burst\" viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path stroke=\"currentColor\" stroke-width=\"7\" d=\"M0 20h40M20 0v40M6 6l28 28M6 34 34 6\"/></svg><a href=\"#warforged5e\">Warforged5e<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3v18m-8-8 8 8 8-8\"/></svg></a><svg class=\"ds-burst\" viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path stroke=\"currentColor\" stroke-width=\"7\" d=\"M0 20h40M20 0v40M6 6l28 28M6 34 34 6\"/></svg></div></nav>",
+      "css": "svg{width:1.14em;height:1.14em;fill:none;stroke:currentColor;stroke-width:2.4;flex-shrink:0}:focus-visible{outline:3px solid currentColor;outline-offset:5px}.ds-lineup{color:var(--cream,#f4efdf);background:var(--band,#181712)}.ds-links{margin:auto;width:min(88%,1340px);min-height:clamp(82px,7vw,110px);display:flex;align-items:center;justify-content:space-between;gap:1vw}.ds-burst{color:var(--red,#ff4b1d);width:clamp(22px,2vw,32px)}a{display:inline-flex;align-items:center;gap:.5em;font:400 clamp(24px,2.5vw,40px)/1 Anton,sans-serif;text-transform:uppercase;min-height:50px;color:inherit;text-decoration:none}a svg{width:.76em;stroke-width:2}a:hover{color:var(--red,#ff4b1d)}@media(max-width:760px){.ds-links{width:92%;min-height:68px}.ds-burst{width:15px}.ds-burst:first-child,.ds-burst:last-child{display:none}a{font-size:clamp(14px,4.4vw,23px);gap:4px}}@media(max-width:375px){a svg{display:none}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Oklahoma gig poster",
+    "overview": "Condensed capitals and a grainy portrait give the page the scale of a screen print. Vermilion discs tie the portrait to the project illustrations.\n\nThe project names double as navigation. Below the lineup, generous space and mixed-case notes slow the pace for reading.",
+    "keyCharacteristics": [
+      "Black ink on warm, flecked paper",
+      "Halftone cutouts overlapping solid discs",
+      "Full-width bands and fine horizontal rules"
+    ],
+    "rules": [
+      {
+        "name": "The Band Rule",
+        "body": "Keep the lineup and biography cream on dark in both themes.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do keep project names readable as links at every width.",
+      "Do use the theme accent for small arrows on paper."
+    ],
+    "donts": [
+      "Don't set reading text in condensed capitals.",
+      "Don't add shadows or rounded boxes to project rows."
+    ]
+  }
+}

@@ -1,161 +1,131 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <meta name="description" content="Portfolio page for Cort Robinson" />
-    <meta name="author" content="Cort Robinson" />
-    <title>Cort Robinson</title>
-    <!-- Favicons -->
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <!-- Font Awesome icons (free version)-->
-    <script src="https://use.fontawesome.com/releases/v6.0.0-beta1/js/all.js" crossorigin="anonymous"></script>
-    <!-- Google fonts-->
-    <link href="https://fonts.googleapis.com/css?family=Saira+Extra+Condensed:500,700" rel="stylesheet"
-        type="text/css" />
-    <link href="https://fonts.googleapis.com/css?family=Muli:400,400i,800,800i" rel="stylesheet" type="text/css" />
-    <!-- Core theme CSS (includes Bootstrap)-->
-    <link href="css/styles.css" rel="stylesheet" />
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DF6HL775KS"></script>
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cort Robinson — Software engineer</title>
+    <meta name="description" content="Cort Robinson, an Oklahoma software engineer specializing in agentic development. Explore Narrio, Vybatron and Warforged5e, read my résumé or get in touch.">
+    <meta name="theme-color" content="#f4efdf">
+    <meta property="og:title" content="Cort Robinson — Software engineer">
+    <meta property="og:description" content="How I build and verify software with coding agents, from checkout systems to audio apps.">
+    <meta property="og:type" content="website">
+    <link rel="canonical" href="https://cort.dev/">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/styles.css">
     <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-
-        gtag('config', 'G-DF6HL775KS');
+      try {
+        const mode = localStorage.getItem('cort-theme');
+        if (mode === 'light' || mode === 'dark') document.documentElement.dataset.theme = mode;
+      } catch { /* Storage can be disabled. */ }
     </script>
-</head>
-
-<body id="page-top">
-    <!-- Navigation-->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" id="sideNav">
-        <a class="navbar-brand js-scroll-trigger" href="#page-top">
-            <span class="d-block d-lg-none">Cort Robinson</span>
-            <span class="d-none d-lg-block"><img class="img-fluid img-profile rounded-circle mx-auto mb-2"
-                    src="assets/img/profile.jpg" alt="..." /></span>
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive"
-            aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation"><span
-                class="navbar-toggler-icon"></span></button>
-        <div class="collapse navbar-collapse" id="navbarResponsive">
-            <ul class="navbar-nav">
-                <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#about">About</a></li>
-                <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#portfolio">Portfolio</a></li>
-                <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#resume">resume</a></li>
-                <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#skills">Skills</a></li>
-            </ul>
+    <script defer src="js/scripts.js"></script>
+  </head>
+  <body id="page-top">
+    <a href="#main" class="skip">Skip to content</a>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></symbol>
+      <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+      <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3m11.4 11.4L20 20M4 20l2.3-2.3M17.7 6.3 20 4"/></symbol>
+      <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9.3 9.3 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z"/></symbol>
+      <symbol id="burst" viewBox="0 0 40 40"><path stroke="currentColor" stroke-width="7" d="M0 20h40M20 0v40M6 6l28 28M6 34 34 6"/></symbol>
+    </svg>
+    <header class="wrap">
+      <a class="brand" href="#page-top"><svg class="icon burst" aria-hidden="true"><use href="#burst"/></svg>cort.dev</a>
+      <nav aria-label="Main">
+        <a href="#portfolio">Work</a>
+        <a href="#about">About</a>
+        <a class="resume-link" href="Resume.pdf">Résumé<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
+      </nav>
+      <button class="theme" type="button" hidden><svg class="icon moon" aria-hidden="true"><use href="#moon"/></svg><svg class="icon sun" aria-hidden="true"><use href="#sun"/></svg></button>
+      <a class="contact-link" href="#contact">Get in touch<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
+    </header>
+    <main id="main">
+      <section class="poster wrap" aria-label="Introduction">
+        <div class="billing">
+          <h1>Cort<br>Robinson</h1>
+          <p>Software engineer · Agentic development</p>
+          <div class="location"><svg class="icon pin" aria-hidden="true"><use href="#pin"/></svg> Broken Arrow, Oklahoma</div>
+          <div class="actions">
+            <a class="button" href="#portfolio">View work<svg class="icon down" aria-hidden="true"><use href="#down"/></svg></a>
+            <a href="https://github.com/cort-robinson">GitHub<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
         </div>
-    </nav>
-    <!-- Page Content-->
-    <div class="container-fluid p-0">
-        <!-- About-->
-        <section class="resume-section" id="about">
-            <div class="resume-section-content">
-                <h1 class="mb-0">
-                    Cort
-                    <span class="text-primary">Robinson</span>
-                </h1>
-                <div class="subheading mb-5">
-                    Broken Arrow, Oklahoma · (918) 221-4382 ·
-                    <a href="mailto:cortrobinson99@gmail.com">cortrobinson99@gmail.com</a>
-                </div>
-                <p class="lead mb-5">Growing up in a military family, Cort has travelled all around the US. Throughout
-                    that time he developed a love and passion for technology and computer science. As a student at
-                    Holberton school of Computer Science, Cort has developed skills across a wide range of technologies
-                    and is always excited to expand his knowledge in to new areas.</p>
-                <div class="social-icons">
-                    <a class="social-icon" href="https://linkedin.com/in/cort-robinson/"><i
-                            class="fab fa-linkedin-in"></i></a>
-                    <a class="social-icon" href="https://github.com/cort-robinson"><i class="fab fa-github"></i></a>
-                    <a class="social-icon" href="https://twitter.com/cort_robinson"><i class="fab fa-twitter"></i></a>
-                </div>
-            </div>
-        </section>
-        <!-- Portfolio-->
-        <section class="resume-section" id="portfolio">
-            <div class="resume-section-content">
-                <h2 class="mb-5">Portfolio</h2>
-                <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
-                    <div class="flex-grow-1">
-                        <h3 class="mb-0">Warforged5e</h3>
-                        <div class="subheading mb-3">Minimal tabletop combat tracker</div>
-                        <p>Warforged5e is a minimal tabletop combat tracker focused primarily towards D&D players. It
-                            was built in about two weeks using HTML, CSS, and Javascript with the help of jQuery and
-                            Skeleton CSS.</p>
-                        <div>
-                            <a href="https://warforged5e.com" target="_blank" rel="noopener noreferrer"
-                                class="btn btn-primary">Check it out!</a>
-                            <a href="https://github.com/cort-robinson/warforged5e" target="_blank"
-                                rel="noopener noreferrer" class="btn btn-primary">GitHub Repo</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- Resume-->
-        <section class="resume-section" id="resume">
-            <div class="resume-section-content">
-                <h2 class="mb-5">resume</h2>
-                <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
-                    <div class="flex-grow-1">
-                        <object data="./Resume.pdf" type="application/pdf" width="100%" height="800px">
-                            <p>It appears you don't have a PDF plugin for this browser.
-                                No biggie... you can <a href="./Resume.pdf">click here to
-                                    download the PDF file.</a></p>
-                        </object>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- Skills-->
-        <section class="resume-section" id="skills">
-            <div class="resume-section-content">
-                <h2 class="mb-5">Skills</h2>
-                <div class="subheading mb-3">Programming Languages & Tools</div>
-                <ul class="list-inline dev-icons">
-                    <li class="list-inline-item"><i class="fab fa-html5"></i></li>
-                    <li class="list-inline-item"><i class="fab fa-css3-alt"></i></li>
-                    <li class="list-inline-item"><i class="fab fa-js-square"></i></li>
-                    <li class="list-inline-item"><i class="fab fa-python"></i></li>
-                    <li class="list-inline-item"><i class="fa-solid fa-c"></i></li>
-                    <li class="list-inline-item"><i class="fab fa-react"></i></li>
-                    <li class="list-inline-item"><i class="fab fa-bootstrap"></i></li>
-                    <li class="list-inline-item"><i class="fab fa-node-js"></i></li>
-                    <li class="list-inline-item"><i class="fab fa-git"></i></li>
-                </ul>
-                <div class="subheading mb-3">
-                    Specialties
-                </div>
-                <ul class="fa-ul mb-0">
-                    <li>
-                        <span class="fa-li"><i class="fas fa-check"></i></span>
-                        Mobile-First, Responsive Design
-                    </li>
-                    <li>
-                        <span class="fa-li"><i class="fas fa-check"></i></span>
-                        Cross Browser Testing & Debugging
-                    </li>
-                    <li>
-                        <span class="fa-li"><i class="fas fa-check"></i></span>
-                        Pair Programming
-                    </li>
-                    <li>
-                        <span class="fa-li"><i class="fas fa-check"></i></span>
-                        Creative Problem Solving
-                    </li>
-                </ul>
-            </div>
-        </section>
-    </div>
-    <!-- Bootstrap core JS-->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Core theme JS-->
-    <script src="js/scripts.js"></script>
-</body>
-
+        <div class="portrait">
+          <img src="assets/img/portrait.webp" alt="Cort Robinson in sunglasses" width="1254" height="1254" fetchpriority="high">
+        </div>
+      </section>
+      <nav aria-label="Project lineup" class="lineup">
+        <div class="wrap"><svg class="icon burst" aria-hidden="true"><use href="#burst"/></svg><a href="#narrio">Narrio<svg class="icon down" aria-hidden="true"><use href="#down"/></svg></a><svg class="icon burst" aria-hidden="true"><use href="#burst"/></svg><a href="#vybatron">Vybatron<svg class="icon down" aria-hidden="true"><use href="#down"/></svg></a><svg class="icon burst" aria-hidden="true"><use href="#burst"/></svg><a href="#warforged5e">Warforged5e<svg class="icon down" aria-hidden="true"><use href="#down"/></svg></a><svg class="icon burst" aria-hidden="true"><use href="#burst"/></svg></div>
+      </nav>
+      <section class="work wrap" id="portfolio">
+        <h2>Selected work</h2>
+        <article id="narrio">
+          <div class="art" aria-hidden="true"></div>
+          <div class="story">
+            <h3>Narrio</h3>
+            <p class="platform">Android audiobook player</p>
+            <p>I wanted my audiobooks to work in airplane mode. Narrio checks that every part is on the device before marking it ready. I verified playback and seeking with Wi-Fi and mobile data off.</p>
+            <p class="stack"><strong>Project stack</strong> &nbsp;Kotlin · Jetpack Compose · Media3</p>
+            <div class="links"><a href="https://github.com/cort-robinson/Narrio/releases/latest">Get the app<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a><a href="https://github.com/cort-robinson/Narrio">Source code<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a></div>
+          </div>
+        </article>
+        <article id="vybatron">
+          <div class="art" aria-hidden="true"></div>
+          <div class="story">
+            <h3>Vybatron</h3>
+            <p class="platform">Discord music bot</p>
+            <p>Everyone in a Discord call can add music from chat or a browser. I built a shared queue that takes turns between listeners and recovers when a stream stalls.</p>
+            <p class="stack"><strong>Project stack</strong> &nbsp;Node.js · React · TypeScript</p>
+            <div class="links"><a href="https://github.com/cort-robinson/Vybatron">Source code<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a></div>
+          </div>
+        </article>
+        <article id="warforged5e">
+          <div class="art" aria-hidden="true"></div>
+          <div class="story">
+            <h3>Warforged5e</h3>
+            <p class="platform">Tabletop encounter tracker</p>
+            <p>Jacob Scott and I built this in two weeks after talking to D&amp;D players. Game masters can look up a monster, add it to an encounter and check its stats without switching tabs.</p>
+            <p class="stack"><strong>Project stack</strong> &nbsp;JavaScript · jQuery · CSS</p>
+            <div class="links"><a href="https://warforged5e.com">Open tracker<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a><a href="https://github.com/cort-robinson/warforged5e">Source code<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a></div>
+          </div>
+        </article>
+      </section>
+      <section class="professional wrap" aria-labelledby="business">
+        <h2 id="business">On the job</h2>
+        <div>
+          <h3>Checkout testing</h3>
+          <p>How do you test checkout without moving money? I built a local checkout simulator that uses synthetic accounts and replays payment events. The team can test a purchase from signup through confirmation without real cards or customer data.</p>
+        </div>
+        <div>
+          <h3>Message delivery</h3>
+          <p>If a campaign stops halfway through, starting over can send people the same message twice. I changed retries to check delivery history for each recipient and channel, then pick up the remaining work.</p>
+        </div>
+      </section>
+      <section class="about" id="about">
+        <div class="wrap">
+          <div><h2>About me</h2></div>
+          <div class="bio">
+            <p>I’m Cort, a software engineer in Broken Arrow, Oklahoma. I grew up in a military family and moved around the US before studying computer science at Holberton School in Tulsa.</p>
+            <p id="skills">I work with coding agents. I set the acceptance criteria, split the work into small changes and review the code. Then I try to break the result. For a music bot, that means interrupting a stream and checking which song comes back.</p>
+            <div id="resume" class="links"><a href="Resume.pdf">View résumé (PDF)<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a><a href="Resume.pdf" download="Cort-Robinson-Resume.pdf">Download<svg class="icon down" aria-hidden="true"><use href="#down"/></svg></a></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer id="contact" class="wrap">
+      <h2>Get in touch</h2>
+      <a class="email" href="mailto:cortrobinson99@gmail.com">cortrobinson99@gmail.com<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
+      <div class="footlinks">
+        <a href="https://github.com/cort-robinson">GitHub<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
+        <a href="https://linkedin.com/in/cort-robinson/">LinkedIn<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
+        <a href="https://twitter.com/cort_robinson">X<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
+        <a href="tel:+19182214382">Call<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
+        <a class="top" href="#page-top">Back to top<svg class="icon down" aria-hidden="true"><use href="#down"/></svg></a>
+      </div>
+    </footer>
+  </body>
 </html>
