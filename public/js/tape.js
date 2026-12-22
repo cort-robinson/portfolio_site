@@ -218,8 +218,9 @@
     const rest = { yaw: .36, pitch: .27 };
     const warm = [1, .32, .12];
     const cool = [.42, .30, 1];
-    let home = work.classList.contains('flipped') ? Math.PI : 0;
-    let yaw = home + rest.yaw;
+    // The side to rest on, in half turns.
+    let home = work.classList.contains('flipped') ? 1 : 0;
+    let yaw = home * Math.PI + rest.yaw;
     let pitch = rest.pitch;
     let yawSpeed = 0;
     let pitchSpeed = 0;
@@ -254,7 +255,7 @@
     }
 
     turnOver = () => {
-      home += Math.PI;
+      home++;
       yawSpeed += 3;
     };
     canvas.addEventListener('pointerdown', event => {
@@ -273,10 +274,12 @@
     for (const type of ['pointerup', 'pointercancel']) {
       canvas.addEventListener(type, event => {
         if (!grab) return;
-        // Settle on the side facing out, or the next one if the tape was thrown rather than held.
-        const thrown = event.timeStamp - grab.time < 80;
-        yawSpeed = thrown ? Math.max(-8, Math.min(8, yawSpeed)) : 0;
-        home = Math.round((yaw + yawSpeed * .16) / Math.PI) * Math.PI;
+        // A tape that was held still before letting go has no speed left.
+        const held = event.timeStamp - grab.time > 80;
+        yawSpeed = held ? 0 : Math.max(-8, Math.min(8, yawSpeed));
+        // Settle on the nearest side. A throw can carry the tape off the side it started on, but not past another.
+        const nearest = angle => Math.round((angle - rest.yaw) / Math.PI);
+        home = nearest(yaw) === home ? nearest(yaw + yawSpeed * .2) : nearest(yaw);
         grab = null;
       });
     }
@@ -300,11 +303,11 @@
       const dt = Math.min(.033, elapsed);
       const drift = sway && !reduced.matches ? 1 : 0;
       if (!grab && reduced.matches) {
-        yaw = home + rest.yaw;
+        yaw = home * Math.PI + rest.yaw;
         pitch = rest.pitch;
         yawSpeed = pitchSpeed = 0;
       } else if (!grab) {
-        yawSpeed += ((home + rest.yaw + Math.sin(now / 2300) * .13 * drift - yaw) * 34 - yawSpeed * 7.5) * dt;
+        yawSpeed += ((home * Math.PI + rest.yaw + Math.sin(now / 2300) * .13 * drift - yaw) * 34 - yawSpeed * 7.5) * dt;
         pitchSpeed += ((rest.pitch + Math.sin(now / 3100) * .06 * drift - pitch) * 34 - pitchSpeed * 8) * dt;
         yaw += yawSpeed * dt;
         pitch += pitchSpeed * dt;
