@@ -70,9 +70,9 @@
   // What the plastic reflects: a softbox up and to the left, a colored strip on the right, a low fill.
   vec3 studio(vec3 r) {
     vec3 c = mix(vec3(.012), vec3(.075, .07, .066), smoothstep(-.6, 1., r.y));
-    c += vec3(1.5, 1.42, 1.32) * smoothstep(.42, .22, abs(r.x + .38)) * smoothstep(.30, .12, abs(r.y - .56)) * step(0., r.z);
-    c += rim * 1.5 * smoothstep(.16, .04, abs(r.x - .80)) * smoothstep(.75, .3, abs(r.y - .05));
-    return c + vec3(.5, .48, .46) * smoothstep(.10, .02, abs(r.y + .62)) * smoothstep(.8, .2, abs(r.x));
+    c += vec3(1.5, 1.42, 1.32) * (1. - smoothstep(.22, .42, abs(r.x + .38))) * (1. - smoothstep(.12, .30, abs(r.y - .56))) * step(0., r.z);
+    c += rim * 1.5 * (1. - smoothstep(.04, .16, abs(r.x - .80))) * (1. - smoothstep(.3, .75, abs(r.y - .05)));
+    return c + vec3(.5, .48, .46) * (1. - smoothstep(.02, .10, abs(r.y + .62))) * (1. - smoothstep(.2, .8, abs(r.x)));
   }
 
   vec3 linear(vec3 c) { return pow(c, vec3(2.2)); }
@@ -123,7 +123,7 @@
       float inside = min(-label, cutout);
       paper = clamp(inside / pixel + .5, 0., 1.);
       vec2 at = vec2((q.x + .86) / 1.72, (1. - (q.y + .34) / .88 + (face > 0. ? 0. : 1.)) * .5);
-      base = mix(base, linear(texture(labels, at).rgb) * 1.45 * (1. - .35 * smoothstep(.012, 0., inside)), paper);
+      base = mix(base, linear(texture(labels, at).rgb) * 1.45 * (.65 + .35 * smoothstep(0., .012, inside)), paper);
       gloss = mix(gloss, .35, paper);
       // A slight crown, so reflections travel across the face as it turns.
       n = normalize(n + vec3(p.xy * mix(vec2(.16, .26), vec2(.10, .16), paper), 0.));
@@ -231,6 +231,7 @@
     let drawn = 0;
     let checked = 0;
     let skipped = false;
+    let shown = { yaw, pitch };
 
     const resize = () => {
       canvas.width = Math.round(canvas.clientWidth * detail);
@@ -249,12 +250,12 @@
       gl.uniform1f(uniforms.zoom, Math.min(1.72, 1.02 * canvas.width / canvas.height));
       gl.uniform3f(uniforms.rim, ...rim);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
+      shown = { yaw, pitch };
     }
 
     turnOver = () => {
       home += Math.PI;
-      if (reduced.matches) yaw = home + rest.yaw;
-      else yawSpeed += 3;
+      yawSpeed += 3;
     };
     canvas.addEventListener('pointerdown', event => {
       grab = { x: event.clientX, y: event.clientY, time: event.timeStamp };
@@ -296,7 +297,11 @@
       }
       const dt = Math.min(.033, elapsed);
       const drift = sway && !reduced.matches ? 1 : 0;
-      if (!grab) {
+      if (!grab && reduced.matches) {
+        yaw = home + rest.yaw;
+        pitch = rest.pitch;
+        yawSpeed = pitchSpeed = 0;
+      } else if (!grab) {
         yawSpeed += ((home + rest.yaw + Math.sin(now / 2300) * .13 * drift - yaw) * 34 - yawSpeed * 7.5) * dt;
         pitchSpeed += ((rest.pitch + Math.sin(now / 3100) * .06 * drift - pitch) * 34 - pitchSpeed * 8) * dt;
         yaw += yawSpeed * dt;
@@ -309,8 +314,9 @@
       const glow = b ? cool : warm;
       rim = rim.map((value, i) => value + (glow[i] - value) * Math.min(1, dt * 5));
       // Slow drifting looks the same at half the frame rate, and a still tape needs no drawing.
-      const speed = Math.abs(yawSpeed) + Math.abs(pitchSpeed) + Math.abs(rim[0] - glow[0]);
-      skipped = !grab && (speed < .002 && !spinning || speed < .3 && !skipped);
+      const moved = Math.abs(yaw - shown.yaw) + Math.abs(pitch - shown.pitch) + Math.abs(rim[0] - glow[0]);
+      const slow = Math.abs(yawSpeed) + Math.abs(pitchSpeed) < .3;
+      skipped = !grab && (moved < .0005 && !spinning || slow && !skipped);
       if (!skipped) draw();
     });
   }

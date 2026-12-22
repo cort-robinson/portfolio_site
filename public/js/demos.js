@@ -44,7 +44,8 @@
   function reset() {
     left = start;
     extended = false;
-    pausedAt = 0;
+    pausedAt = shakeUntil = 0;
+    Object.assign(at, { x: 0, y: 0, vx: 0, vy: 0, toX: 0, toY: 0 });
     dragged = new ShakeDetector();
     sensed = new ShakeDetector();
     phone.classList.remove('extended');

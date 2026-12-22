@@ -201,16 +201,16 @@ function meter(heading) {
 
   whileVisible(heading, (now, elapsed) => {
     const age = (now - opened) / 4500;
-    const heard = audio.paused ? null : all.map((item, band) => level(band));
+    const heard = audio.paused || reduced.matches ? null : all.map((item, band) => level(band));
     all.forEach((item, i) => {
       let target = regular;
       if (heard) {
         target = 130 + 770 * heard[i] ** 1.25;
-      } else if (pointer) {
+      } else if (pointer && !reduced.matches) {
         const box = item.element.getBoundingClientRect();
         const away = Math.hypot(pointer.clientX - box.left - box.width / 2, pointer.clientY - box.top - box.height / 2) / box.height;
         target = 250 + 650 * Math.exp(-2.4 * away * away);
-      } else if (age < 1) {
+      } else if (age < 1 && !reduced.matches) {
         // One wave on arrival, to show that the letters move.
         target += 325 * (1 - age) * Math.sin(now / 420 - i * .62);
       }
