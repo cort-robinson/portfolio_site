@@ -16,6 +16,7 @@
     sides[0].hidden = b;
     sides[1].hidden = !b;
     flip.textContent = b ? 'Flip to side A' : 'Flip to side B';
+    if (!turnOver) photo.src = 'assets/img/' + (b ? 'side-b' : 'cassette') + '.webp';
   }
 
   const vertex = `#version 300 es
@@ -345,6 +346,7 @@
       turnOver = null;
       canvas.hidden = true;
       photo.hidden = false;
+      show(work.classList.contains('flipped'));
     });
   }, { rootMargin: '700px' });
   approaching.observe(stage);

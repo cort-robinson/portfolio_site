@@ -21,4 +21,4 @@ The letters of the name follow 12 frequency bands of the current track, bass fir
 
 ## Side projects
 
-The cassette is drawn by a shader in `public/js/tape.js`. Side A lists released projects and side B lists the rest. The demos in `public/js/demos.js` follow Narrio's `SleepTimer.kt` and Vybatron's `enqueue.js`, so update them if those rules change.
+The cassette is drawn by a shader in `public/js/tape.js`. Side A lists released projects and side B lists the rest. The demos in `public/js/demos.js` follow Narrio's `SleepTimer.kt` and Vybatron's `enqueue.js`, so update them if those rules change. Browsers without WebGL 2 show `cassette.webp` for side A and `side-b.webp`, a still of the drawn tape, for side B.

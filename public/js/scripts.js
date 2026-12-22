@@ -232,8 +232,13 @@ function meter(heading) {
   });
 }
 
-if (!reduced.matches) {
+// Set up once, as soon as motion is allowed.
+function startMeter() {
+  if (reduced.matches) return;
+  reduced.removeEventListener('change', startMeter);
   document.fonts.load('575 1em Tight').then(fonts => {
     if (fonts.length) meter(document.querySelector('h1'));
   });
 }
+reduced.addEventListener('change', startMeter);
+startMeter();
