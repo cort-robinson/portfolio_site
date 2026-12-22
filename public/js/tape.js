@@ -271,11 +271,13 @@
       grab = { x: event.clientX, y: event.clientY, time: event.timeStamp };
     });
     for (const type of ['pointerup', 'pointercancel']) {
-      canvas.addEventListener(type, () => {
+      canvas.addEventListener(type, event => {
         if (!grab) return;
+        // Settle on the side facing out, or the next one if the tape was thrown rather than held.
+        const thrown = event.timeStamp - grab.time < 80;
+        yawSpeed = thrown ? Math.max(-8, Math.min(8, yawSpeed)) : 0;
+        home = Math.round((yaw + yawSpeed * .16) / Math.PI) * Math.PI;
         grab = null;
-        // Settle on whichever side the throw was heading for.
-        home = Math.round((yaw + Math.max(-14, Math.min(14, yawSpeed)) * .22) / Math.PI) * Math.PI;
       });
     }
 
