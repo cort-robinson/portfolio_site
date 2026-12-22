@@ -21,7 +21,10 @@
         if (mode === 'light' || mode === 'dark') document.documentElement.dataset.theme = mode;
       } catch { /* Storage can be disabled. */ }
     </script>
+    <script defer src="js/levels.js"></script>
     <script defer src="js/scripts.js"></script>
+    <script defer src="js/demos.js"></script>
+    <script defer src="js/tape.js"></script>
   </head>
   <body id="page-top">
     <a href="#main" class="skip">Skip to content</a>
@@ -44,21 +47,21 @@
       <a class="contact-link" href="#contact">Get in touch<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
     </header>
     <main id="main">
-      <section class="intro wrap" aria-label="Introduction">
+      <section class="intro deck wrap" aria-label="Introduction">
+        <p class="role">Software engineer</p>
+        <h1><span class="line">Cort</span> <span class="line">Robinson<span class="dot">.</span></span></h1>
+        <div class="tape">
+          <img src="assets/img/cassette.webp" width="1536" height="1024" alt="A vintage cassette labeled cort.dev" fetchpriority="high">
+          <span class="spool left"></span><span class="spool right"></span>
+        </div>
         <div class="identity">
-          <p class="role">Software engineer</p>
-          <h1>Cort<br>Robinson<span>.</span></h1>
           <p class="pitch">I build web apps for work and audio apps for fun.</p>
           <div class="actions">
             <a class="button" href="#portfolio">View projects<svg class="icon down" aria-hidden="true"><use href="#down"/></svg></a>
             <a href="https://github.com/cort-robinson">GitHub<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a>
           </div>
         </div>
-        <div class="deck">
-          <div class="tape">
-            <img src="assets/img/cassette.webp" width="1536" height="1024" alt="A vintage cassette labeled cort.dev" fetchpriority="high">
-            <span class="spool left"></span><span class="spool right"></span>
-          </div>
+        <div class="controls">
           <audio controls preload="none" src="assets/audio/after-hours.mp3" aria-label="After Hours"></audio>
           <div class="player" hidden role="group" aria-label="Mixtape player">
             <button type="button" aria-label="Previous track" id="previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h3v16H4zM20 4 8 12l12 8z"/></svg></button>
@@ -78,25 +81,82 @@
         </div>
       </section>
       <section class="work wrap" id="portfolio">
-        <h2>Side projects</h2>
-        <article id="narrio">
-          <div class="sleeve"><img src="assets/img/narrio.svg" width="500" height="500" alt=""></div>
-          <div class="story">
-            <h3>Narrio</h3>
-            <p class="platform">Android audiobook player</p>
-            <p>Stream audiobooks or download them for later. If you’re still awake in the last minute of the sleep timer, shake your phone for 15 more minutes.</p>
-            <div class="links"><a href="https://github.com/cort-robinson/Narrio/releases/latest">Get the app<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a><a href="https://github.com/cort-robinson/Narrio">Source code<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a></div>
+        <div class="mixtape">
+          <div>
+            <h2>Side projects</h2>
+            <button class="button" id="flip" type="button" hidden>Flip to side B</button>
           </div>
-        </article>
-        <article id="vybatron">
-          <div class="sleeve"><img src="assets/img/vybatron.svg" width="500" height="500" alt=""></div>
-          <div class="story">
-            <h3>Vybatron</h3>
-            <p class="platform">Discord music bot</p>
-            <p>Friends can queue songs from Discord or a browser. Turn on fair queue and everyone gets a turn, even if someone adds a whole playlist.</p>
-            <div class="links"><a href="https://github.com/cort-robinson/Vybatron#setup">Setup guide<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a><a href="https://github.com/cort-robinson/Vybatron">Source code<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a></div>
+          <div class="stage">
+            <img src="assets/img/cassette.webp" width="1536" height="1024" loading="lazy" alt="">
+            <canvas role="img" aria-label="A cassette labeled side projects. Drag to turn it over." hidden></canvas>
           </div>
-        </article>
+        </div>
+        <div class="side" id="side-a">
+          <h3>Side A: released</h3>
+          <div class="released">
+            <article id="narrio">
+              <div class="story">
+                <h4>Narrio</h4>
+                <p class="platform">Android audiobook player</p>
+                <p>Stream audiobooks or download them for later. If you’re still awake in the last minute of the sleep timer, shake your phone for 15 more minutes.</p>
+                <div class="links"><a href="https://github.com/cort-robinson/Narrio/releases/latest">Get the app<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a><a href="https://github.com/cort-robinson/Narrio">Source code<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a></div>
+              </div>
+              <div class="demo">
+                <p class="hint" aria-live="polite" hidden>The timer is about to run out. Grab the phone and shake it.</p>
+                <div class="phone">
+                  <img src="assets/img/narrio.svg" width="500" height="500" alt="">
+                  <p class="book"><b>The Time Machine</b>H. G. Wells</p>
+                  <p class="clock">0:25</p>
+                  <p class="ask">Shake to keep listening</p>
+                  <span class="night"></span>
+                </div>
+                <div class="tryit">
+                  <button class="quiet" id="shake" type="button" hidden>Shake it for me</button>
+                  <button class="quiet" id="motion" type="button" hidden>Use my phone’s motion sensor</button>
+                </div>
+              </div>
+            </article>
+            <article id="vybatron">
+              <div class="story">
+                <h4>Vybatron</h4>
+                <p class="platform">Discord music bot</p>
+                <p>Friends can queue songs from Discord or a browser. Turn on fair queue and everyone gets a turn, even if someone adds a whole playlist.</p>
+                <div class="links"><a href="https://github.com/cort-robinson/Vybatron#setup">Setup guide<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a><a href="https://github.com/cort-robinson/Vybatron">Source code<svg class="icon out" aria-hidden="true"><use href="#out"/></svg></a></div>
+              </div>
+              <div class="demo">
+                <p class="hint" hidden>Sam just added a whole playlist. Turn on fair queue and watch your song.</p>
+                <div class="playing-now"><img src="assets/img/vybatron.svg" width="500" height="500" alt=""><p><b>Night Swim</b>Playing now, added by Sam</p></div>
+                <button class="switch" id="fair" type="button" role="switch" aria-checked="false" hidden><i></i>Fair queue</button>
+                <ol class="queue">
+                <li data-by="Sam"><b>Low Tide</b><span>Sam</span></li>
+                <li data-by="Sam"><b>Motel Pool</b><span>Sam</span></li>
+                <li data-by="Sam"><b>Static Bloom</b><span>Sam</span></li>
+                <li data-by="Sam"><b>Second Gear</b><span>Sam</span></li>
+                <li data-by="Sam"><b>Paper Moons</b><span>Sam</span></li>
+                <li data-by="Sam"><b>Night Bus</b><span>Sam</span></li>
+                <li data-by="Riley"><b>Overpass</b><span>Riley</span></li>
+                <li data-by="You"><b>Your song</b><span>You</span></li>
+                </ol>
+                <p class="verdict" aria-live="polite">You’re 8th in line.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="side" id="side-b">
+          <h3>Side B: not released</h3>
+          <article class="demo-tape">
+            <h4>Liquid Glass</h4>
+            <div><p class="platform">Android home screen</p><p>Widgets made of refractive glass, covering music, weather, calendars and Home Assistant controls.</p></div>
+          </article>
+          <article class="demo-tape">
+            <h4>OpenGG</h4>
+            <div><p class="platform">Windows audio and lighting app</p><p>A lightweight replacement for SteelSeries GG. It balances game and chat audio, adds an EQ and controls keyboard and speaker lighting.</p></div>
+          </article>
+          <article class="demo-tape">
+            <h4>NVBrowser</h4>
+            <div><p class="platform">Chrome video enhancer</p><p>Upscales web video and adds in-between frames for smoother motion, using the NVIDIA card in your PC.</p></div>
+          </article>
+        </div>
       </section>
       <section class="about" id="about">
         <div class="wrap">

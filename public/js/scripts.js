@@ -1,4 +1,22 @@
 const root = document.documentElement;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+// Calls step(now, seconds since the last frame) while any part of the element is on screen.
+function whileVisible(element, step) {
+  let last = 0;
+  let request = 0;
+  const frame = now => {
+    request = requestAnimationFrame(frame);
+    step(now, Math.min(.15, Math.max(0, now - last) / 1000));
+    last = now;
+  };
+  new IntersectionObserver(entries => {
+    cancelAnimationFrame(request);
+    last = performance.now();
+    if (entries.at(-1).isIntersecting) request = requestAnimationFrame(frame);
+  }).observe(element);
+}
+
 const theme = document.querySelector('.theme');
 
 function applyTheme(mode) {
@@ -122,3 +140,105 @@ drawTrack();
 audio.hidden = true;
 audio.preload = 'metadata';
 player.hidden = false;
+
+// The name is a level meter. Each letter gets bolder with its own slice of the track, bass first.
+function meter(heading) {
+  const regular = 575;
+  const em = parseFloat(getComputedStyle(heading).fontSize);
+  const ruler = document.createElement('canvas').getContext('2d');
+  const widths = new Map();
+  const advance = (letter, weight) => {
+    ruler.font = weight + ' 1000px Tight';
+    return ruler.measureText(letter).width / 1000;
+  };
+  const lines = Array.from(heading.querySelectorAll('.line'), line => {
+    // Where the browser put each letter, kerning and tracking included.
+    const edge = line.getBoundingClientRect().left;
+    const text = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
+    const letters = [];
+    while (text.nextNode()) {
+      for (let i = 0; i < text.currentNode.length; i++) {
+        const range = document.createRange();
+        range.setStart(text.currentNode, i);
+        range.setEnd(text.currentNode, i + 1);
+        const letter = range.toString();
+        if (!widths.has(letter)) widths.set(letter, [100, 300, 500, 700, 900].map(weight => advance(letter, weight) - advance(letter, regular)));
+        letters.push({ letter, left: (range.getBoundingClientRect().left - edge) / em, weight: regular });
+      }
+    }
+    return { line, letters };
+  });
+  for (const { line, letters } of lines) {
+    line.replaceChildren(...letters.map(item => {
+      item.element = document.createElement('span');
+      item.element.textContent = item.letter;
+      item.element.ariaHidden = 'true';
+      item.element.style.transform = `translateX(${item.left}em)`;
+      return item.element;
+    }));
+  }
+  heading.classList.add('meter');
+  heading.setAttribute('aria-label', 'Cort Robinson');
+  const all = lines.flatMap(({ letters }) => letters);
+  const dot = all.pop();
+  dot.element.classList.add('dot');
+
+  let pointer = null;
+  heading.addEventListener('pointermove', event => {
+    if (event.pointerType === 'mouse') pointer = event;
+  });
+  heading.addEventListener('pointerleave', () => { pointer = null; });
+
+  const level = band => {
+    const data = levels[tracks[current].file];
+    const at = audio.currentTime * 30;
+    const frame = Math.floor(at);
+    const read = index => parseInt(data[index * 12 + band] ?? 0, 36) / 35;
+    return read(frame) + (read(frame + 1) - read(frame)) * (at - frame);
+  };
+  const opened = performance.now();
+  let beat = 0;
+
+  whileVisible(heading, (now, elapsed) => {
+    const age = (now - opened) / 4500;
+    const heard = audio.paused || reduced.matches ? null : all.map((item, band) => level(band));
+    all.forEach((item, i) => {
+      let target = regular;
+      if (heard) {
+        target = 130 + 770 * heard[i] ** 1.25;
+      } else if (pointer && !reduced.matches) {
+        const box = item.element.getBoundingClientRect();
+        const away = Math.hypot(pointer.clientX - box.left - box.width / 2, pointer.clientY - box.top - box.height / 2) / box.height;
+        target = 250 + 650 * Math.exp(-2.4 * away * away);
+      } else if (age < 1 && !reduced.matches) {
+        // One wave on arrival, to show that the letters move.
+        target += 325 * (1 - age) * Math.sin(now / 420 - i * .62);
+      }
+      item.weight += (target - item.weight) * (1 - Math.exp(-elapsed / (target > item.weight ? .024 : .095)));
+    });
+    const kick = heard ? Math.max(heard[0], heard[1]) : 0;
+    beat += (kick - beat) * (1 - Math.exp(-elapsed / .05));
+    for (const { letters } of lines) {
+      let shift = 0;
+      for (const item of letters) {
+        item.element.style.transform = `translateX(${(item.left + shift).toFixed(4)}em)` + (item === dot ? ` scale(${(1 + beat * .55).toFixed(3)})` : '');
+        if (item === dot) continue;
+        item.element.style.fontWeight = Math.round(item.weight);
+        const step = Math.min(3, Math.floor((item.weight - 100) / 200));
+        const known = widths.get(item.letter);
+        shift += known[step] + (known[step + 1] - known[step]) * ((item.weight - 100) / 200 - step);
+      }
+    }
+  });
+}
+
+// Set up once, as soon as motion is allowed.
+function startMeter() {
+  if (reduced.matches) return;
+  reduced.removeEventListener('change', startMeter);
+  document.fonts.load('575 1em Tight').then(fonts => {
+    if (fonts.length) meter(document.querySelector('h1'));
+  });
+}
+reduced.addEventListener('change', startMeter);
+startMeter();
